@@ -1268,6 +1268,8 @@
               onAddRectangleElement(annotationDefaultStyle, annotation.annotationComment, annotation.link, annotation.annotationColor)
               break
             case 'image':
+            case 'ink':
+            case 'rect':
               var width = annotation.annotationWidth
               var height = annotation.annotationHeight
               onAddImageElement(width, height, annotation.annotationImage, annotation.link)
@@ -1414,6 +1416,8 @@
               onAddRectangleElement(annotationDefaultStyle, content, annotationLink, annotationColor)
               break
             case 'image':
+            case 'ink':
+            case 'rect':
               var img = element.querySelector('img.image')
               var annotationHeight = parseInt(img.getAttribute('aWidth'))
               var annotationWidth = parseInt(img.getAttribute('aHeight'))
@@ -1516,18 +1520,30 @@
                 let annotationImage
                 let annotationWidth
                 let annotationHeight
-                if (['image', 'ink'].includes(ee.annotationType)) {
-                  annotationImage = await Zotero.ZoteroExcalidraw.Utils.loadAnnotationImg(ee)
-                  var annotationPosition = JSON.parse(ee.annotationPosition)
-                  var size = annotationPosition.rects[0]
-                  annotationWidth = size[2] - size[0]
-                  annotationHeight = size[3] - size[1]
+                if (['image', 'ink', 'rect'].includes(ee.annotationType)) {
+                  try {
+                    annotationImage = await Zotero.ZoteroExcalidraw.Utils.loadAnnotationImg(ee)
+                    var annotationPosition = JSON.parse(ee.annotationPosition)
+                    var rects = annotationPosition.rects || []
+                    if (rects.length > 0) {
+                      var size = rects[0]
+                      annotationWidth = size[2] - size[0]
+                      annotationHeight = size[3] - size[1]
+                    } else {
+                      annotationWidth = 200
+                      annotationHeight = 100
+                    }
+                  } catch (e) {
+                    Zotero.ZoteroExcalidraw.Logger.log('loadAnnotation error: ' + e.message)
+                    annotationWidth = 200
+                    annotationHeight = 100
+                  }
                 }
                 annotations.push({
                   id: ee.id,
                   title: ee.title,
                   key: ee.key,
-                  annotationType: ee.annotationType, // highlight | image | note
+                  annotationType: ee.annotationType, // highlight | image | note | ink | rect
                   annotationText: ee.annotationText,
                   annotationComment: ee.annotationComment,
                   annotationColor: ee.annotationColor,
@@ -1624,18 +1640,30 @@
               let annotationImage
               let annotationWidth
               let annotationHeight
-              if (['image', 'ink'].includes(ee.annotationType)) {
-                annotationImage = await Zotero.ZoteroExcalidraw.Utils.loadAnnotationImg(ee)
-                var annotationPosition = JSON.parse(ee.annotationPosition)
-                var size = annotationPosition.rects[0]
-                annotationWidth = size[2] - size[0]
-                annotationHeight = size[3] - size[1]
+              if (['image', 'ink', 'rect'].includes(ee.annotationType)) {
+                try {
+                  annotationImage = await Zotero.ZoteroExcalidraw.Utils.loadAnnotationImg(ee)
+                  var annotationPosition = JSON.parse(ee.annotationPosition)
+                  var rects = annotationPosition.rects || []
+                  if (rects.length > 0) {
+                    var size = rects[0]
+                    annotationWidth = size[2] - size[0]
+                    annotationHeight = size[3] - size[1]
+                  } else {
+                    annotationWidth = 200
+                    annotationHeight = 100
+                  }
+                } catch (e) {
+                  Zotero.ZoteroExcalidraw.Logger.log('loadAnnotation error: ' + e.message)
+                  annotationWidth = 200
+                  annotationHeight = 100
+                }
               }
               annotations.push({
                 id: ee.id,
                 title: ee.title,
                 key: ee.key,
-                annotationType: ee.annotationType, // highlight | image | note
+                annotationType: ee.annotationType, // highlight | image | note | ink | rect
                 annotationText: ee.annotationText,
                 annotationComment: ee.annotationComment,
                 annotationColor: ee.annotationColor,
@@ -1856,12 +1884,24 @@
                   let annotationImage
                   let annotationWidth
                   let annotationHeight
-                  if (['image', 'ink'].includes(ee.annotationType)) {
-                    annotationImage = await Zotero.ZoteroExcalidraw.Utils.loadAnnotationImg(ee)
-                    var annotationPosition = JSON.parse(ee.annotationPosition)
-                    var size = annotationPosition.rects[0]
-                    annotationWidth = size[2] - size[0]
-                    annotationHeight = size[3] - size[1]
+                  if (['image', 'ink', 'rect'].includes(ee.annotationType)) {
+                    try {
+                      annotationImage = await Zotero.ZoteroExcalidraw.Utils.loadAnnotationImg(ee)
+                      var annotationPosition = JSON.parse(ee.annotationPosition)
+                      var rects = annotationPosition.rects || []
+                      if (rects.length > 0) {
+                        var size = rects[0]
+                        annotationWidth = size[2] - size[0]
+                        annotationHeight = size[3] - size[1]
+                      } else {
+                        annotationWidth = 200
+                        annotationHeight = 100
+                      }
+                    } catch (e) {
+                      Zotero.ZoteroExcalidraw.Logger.log('loadAnnotation error: ' + e.message)
+                      annotationWidth = 200
+                      annotationHeight = 100
+                    }
                   }
 
                   _children.push({
@@ -1875,7 +1915,7 @@
                       title: ee.annotationText,
                       key: ee.key,
                       isGroup: extra.isGroup,
-                      annotationType: ee.annotationType, // highlight | image | note
+                      annotationType: ee.annotationType, // highlight | image | note | ink | rect
                       annotationText: ee.annotationText,
                       annotationComment: ee.annotationComment,
                       annotationColor: ee.annotationColor,
@@ -1940,18 +1980,30 @@
                     let annotationImage
                     let annotationWidth
                     let annotationHeight
-                    if (['image', 'ink'].includes(ee.annotationType)) {
-                      annotationImage = await Zotero.ZoteroExcalidraw.Utils.loadAnnotationImg(ee)
-                      var annotationPosition = JSON.parse(ee.annotationPosition)
-                      var size = annotationPosition.rects[0]
-                      annotationWidth = size[2] - size[0]
-                      annotationHeight = size[3] - size[1]
+                    if (['image', 'ink', 'rect'].includes(ee.annotationType)) {
+                      try {
+                        annotationImage = await Zotero.ZoteroExcalidraw.Utils.loadAnnotationImg(ee)
+                        var annotationPosition = JSON.parse(ee.annotationPosition)
+                        var rects = annotationPosition.rects || []
+                        if (rects.length > 0) {
+                          var size = rects[0]
+                          annotationWidth = size[2] - size[0]
+                          annotationHeight = size[3] - size[1]
+                        } else {
+                          annotationWidth = 200
+                          annotationHeight = 100
+                        }
+                      } catch (e) {
+                        Zotero.ZoteroExcalidraw.Logger.log('loadAnnotation error: ' + e.message)
+                        annotationWidth = 200
+                        annotationHeight = 100
+                      }
                     }
                     annotations.push({
                       id: ee.id,
                       title: ee.annotationText,
                       key: ee.key,
-                      annotationType: ee.annotationType, // highlight | image | note
+                      annotationType: ee.annotationType, // highlight | image | note | ink | rect
                       annotationText: ee.annotationText,
                       annotationComment: ee.annotationComment,
                       annotationColor: ee.annotationColor,
@@ -2525,6 +2577,12 @@
                                           return <svg t="1653009941000" className="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2917" width="12" height="12"><path d="M768 832H256V192h512v640m0-704H256c-35.3 0-64 28.7-64 64v640c0 35.3 28.7 64 64 64h512c35.3 0 64-28.7 64-64V192c0-35.3-28.7-64-64-64z" p-id="2918" fill={annotation.annotationColor}></path><path d="M576.1 352c0 17.7-14.3 32-32 32h-192c-17.7 0-32-14.3-32-32s14.3-32 32-32h192c17.7 0 32 14.3 32 32zM704 480c0 17.7-14.3 32-32 32H352c-17.7 0-32-14.3-32-32s14.3-32 32-32h320c17.7 0 32 14.3 32 32zM704 608c0 17.7-14.3 32-32 32H352c-17.7 0-32-14.3-32-32s14.3-32 32-32h320c17.7 0 32 14.3 32 32z" p-id="2919" fill={annotation.annotationColor}></path></svg>
                                         case 'image':
                                           return <svg className="icon" t="1652973021010" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1352" width="10" height="10"><path d="M939.625 13.598c12.7 0 23.062 10.467 23.062 23.165v500H916.53V108.352c0-26.793-21.734-48.563-48.493-48.563H104.99c-26.758 0-48.492 21.77-48.492 48.563v715.462c0 26.791 21.733 48.563 48.492 48.563h428.587v46.19H33.437c-12.732 0-23.096-10.468-23.096-23.165V36.763c0-12.698 10.362-23.165 23.096-23.165h906.188" p-id="1353" fill={annotation.annotationColor}></path><path d="M821.719 583.158V774.06h190.796v46.051H821.719v190.902h-46.156V820.109H584.766v-46.051h190.797v-190.9h46.156m-508.06-377.34h0.35l0.174 0.14c9.209 15.071 81.601 134.386 137.455 226.766l20.232 33.214 21.421-32.375a40966.633 40966.633 0 0 1 77.241-116.942c22.256 33.631 115.058 174.295 143.314 217.276H114.175c17.723-30.144 189.471-312.868 198.683-327.798 0-0.001 0.172-0.281 0.801-0.281" p-id="1354" fill={annotation.annotationColor}></path></svg>
+                                        case 'ink':
+                                          return <svg className="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="12" height="12"><path d="M896 64C896 28.7 867.3 0 832 0s-64 28.7-64 64c0 19.5 8.8 37 22.6 48.8C692.9 180.6 576 368.9 576 512c0 53.7 14.7 102.9 38.6 143.4L224 640c-35.3 0-64 28.7-64 64s28.7 64 64 64l352 0c17.7 0 32-14.3 32-32 0-4.9-1.1-9.5-3-13.7C654.3 691.2 704 607.8 704 512c0-94.3 49.7-177.6 98.8-220.8C812.5 303.3 820.9 320 832 320c35.3 0 64-28.7 64-64L896 64z" fill={annotation.annotationColor}></path></svg>
+                                        case 'rect':
+                                          return <svg className="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="12" height="12"><path d="M128 128h768v768H128V128z m64 64v640h640V192H192z" fill={annotation.annotationColor}></path></svg>
+                                        default:
+                                          return <svg className="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="12" height="12"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64z m0 832c-212.1 0-384-171.9-384-384s171.9-384 384-384 384 171.9 384 384-171.9 384-384 384z" fill={annotation.annotationColor}></path></svg>
                                       }
                                     })()}
                                     <span> {_l10n.formatValueSync('zotero-excalidraw-page')} {annotation.annotationPageLabel}</span></a>}>
@@ -2537,7 +2595,11 @@
                                           case 'note':
                                             return annotation.annotationComment
                                           case 'image':
+                                          case 'ink':
+                                          case 'rect':
                                             return <img width="100%" src={annotation.annotationImage} />
+                                          default:
+                                            return annotation.annotationComment || annotation.annotationText
                                         }
                                       })()
                                       }</div>
