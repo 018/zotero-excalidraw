@@ -5,7 +5,7 @@
         {
           "version": "2.0.0",
           "update_link": "https://github.com/018/zotero-excalidraw/releases/latest/download/zotero-excalidraw-2.0.0.xpi",
-          "update_hash": "sha256:276b9b61b4f8a3d4f69a80d30e60027553108b800b282cb074dec7948cbd3b4e",
+          "update_hash": "sha256:8b26c99037c77e2e0faea8cb4166e6d0ca482a49c408bb6e53c82aba2a497a20",
           "applications": {
             "zotero": {
               "strict_min_version": "6.999"
